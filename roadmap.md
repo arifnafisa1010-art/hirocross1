@@ -2,4 +2,5 @@
 
 - [x] Finish the Live Session flow: synchronize sensor cutoff, pause capture during rest/save, and surface VBT/TSS persistence outcomes.
 - [x] Finish the load–velocity profile flow: avoid loading unselected athletes' data and distinguish loading, empty, and insufficient-data states.
-- [ ] Verify the updated pages in the authenticated preview and check build diagnostics.
+- [x] Check build diagnostics and verify both updated routes render in the authenticated preview.
+- [ ] Verify Live Session capture and athlete profiling with premium access and athlete data.

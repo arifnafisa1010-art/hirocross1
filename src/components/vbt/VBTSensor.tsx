@@ -83,12 +83,12 @@ export function VBTSensor({ onRepsChange, cutoff: cutoffOverride, active = true 
 
   const bestMpv = reps.length ? Math.max(...reps.map((r) => r.mpv)) : 0;
   const lastRep = reps[reps.length - 1];
+  const cutoff = cutoffOverride ?? localCutoff;
   const vLoss = lastRep ? velocityLossPercent(bestMpv, lastRep.mpv) : 0;
   const overCutoff = !!lastRep && vLoss >= cutoff;
   const zone = lastRep ? velocityZone(lastRep.mpv) : null;
 
   const avgMpv = reps.length ? reps.reduce((s, r) => s + r.mpv, 0) / reps.length : 0;
-  const cutoff = cutoffOverride ?? localCutoff;
   const mass = Number(loadKg) > 0 ? Number(loadKg) : 0;
   const meanPower = mass * G * (lastRep?.mpv ?? 0);
   const peakPower = mass * G * (reps.length ? Math.max(...reps.map((r) => r.peak)) : 0);
