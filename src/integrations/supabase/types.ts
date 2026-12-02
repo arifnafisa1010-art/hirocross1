@@ -25,6 +25,7 @@ export type Database = {
           target_user_email: string | null
           target_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_email: string
@@ -62,6 +63,7 @@ export type Database = {
           vj_baseline: number
           vj_today: number
         }
+        ComputedFields: never
         Insert: {
           athlete_id?: string | null
           check_date?: string
@@ -70,7 +72,7 @@ export type Database = {
           hr_today: number
           id?: string
           notes?: string | null
-          readiness_score?: number | null
+          readiness_score?: never
           updated_at?: string
           user_id: string
           vj_baseline: number
@@ -84,7 +86,7 @@ export type Database = {
           hr_today?: number
           id?: string
           notes?: string | null
-          readiness_score?: number | null
+          readiness_score?: never
           updated_at?: string
           user_id?: string
           vj_baseline?: number
@@ -126,6 +128,7 @@ export type Database = {
           user_id: string | null
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           birth_date?: string | null
           created_at?: string
@@ -173,6 +176,7 @@ export type Database = {
           record_owner_id: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           created_at?: string
@@ -203,6 +207,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string | null
@@ -240,6 +245,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -272,17 +278,18 @@ export type Database = {
           created_at: string
           id: string
           program_id: string
-          program_snapshot: Json
-          sessions_snapshot: Json
+          program_snapshot: NonNullable<Json>
+          sessions_snapshot: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           backup_reason?: string
           created_at?: string
           id?: string
           program_id: string
-          program_snapshot: Json
-          sessions_snapshot?: Json
+          program_snapshot: NonNullable<Json>
+          sessions_snapshot?: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -290,8 +297,8 @@ export type Database = {
           created_at?: string
           id?: string
           program_id?: string
-          program_snapshot?: Json
-          sessions_snapshot?: Json
+          program_snapshot?: NonNullable<Json>
+          sessions_snapshot?: NonNullable<Json>
           user_id?: string
         }
         Relationships: [
@@ -320,6 +327,7 @@ export type Database = {
           score_5_max: number | null
           unit: string
         }
+        ComputedFields: never
         Insert: {
           age_max?: number | null
           age_min?: number | null
@@ -367,6 +375,7 @@ export type Database = {
           value: number
           variant: string | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id?: string | null
           category: string
@@ -426,6 +435,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           athlete_id?: string | null
           created_at?: string
@@ -491,6 +501,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           athlete_ids?: string[] | null
           competitions?: Json | null
@@ -549,6 +560,7 @@ export type Database = {
           updated_at: string
           warmup: string | null
         }
+        ComputedFields: never
         Insert: {
           cooldown?: string | null
           created_at?: string
@@ -592,6 +604,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -616,13 +629,14 @@ export type Database = {
           id: string
           load_kg: number | null
           notes: string | null
-          reps: Json
+          reps: NonNullable<Json>
           session_date: string
           source: string
           updated_at: string
           user_id: string
           velocity_loss: number | null
         }
+        ComputedFields: never
         Insert: {
           athlete_id?: string | null
           avg_mpv?: number | null
@@ -632,7 +646,7 @@ export type Database = {
           id?: string
           load_kg?: number | null
           notes?: string | null
-          reps?: Json
+          reps?: NonNullable<Json>
           session_date?: string
           source?: string
           updated_at?: string
@@ -648,7 +662,7 @@ export type Database = {
           id?: string
           load_kg?: number | null
           notes?: string | null
-          reps?: Json
+          reps?: NonNullable<Json>
           session_date?: string
           source?: string
           updated_at?: string
@@ -678,6 +692,7 @@ export type Database = {
         Row: {
           id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string | null
         }
@@ -702,7 +717,10 @@ export type Database = {
         }
         Returns: boolean
       }
-      deactivate_expired_premium: { Args: never; Returns: undefined }
+      deactivate_expired_premium: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_admin_activity_logs: {
         Args: { _limit?: number }
         Returns: {
@@ -717,7 +735,7 @@ export type Database = {
         }[]
       }
       get_all_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string
@@ -727,7 +745,7 @@ export type Database = {
       }
       get_athlete_id_from_user: { Args: { _user_id: string }; Returns: string }
       get_user_roles_admin: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
