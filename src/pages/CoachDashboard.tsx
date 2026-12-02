@@ -221,16 +221,16 @@ export default function CoachDashboard() {
   if (premiumLoading || athletesLoading) {
     return (
       <SidebarProvider>
-        <div className="min-h-screen flex w-full">
+        <div className="min-h-svh min-w-0 flex w-full overflow-x-clip">
           <AppSidebar />
-          <div className="flex-1 flex items-center justify-center">Memuat...</div>
+          <div className="flex min-w-0 flex-1 items-center justify-center">Memuat...</div>
         </div>
       </SidebarProvider>
     );
   }
 
   const content = (
-    <div className="p-4 md:p-6 space-y-6">
+    <div className="min-w-0 space-y-5 p-3 sm:p-4 md:space-y-6 md:p-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-lg bg-primary/10">
@@ -243,11 +243,11 @@ export default function CoachDashboard() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
           <Button variant="outline" size="icon" onClick={() => setWeekStart(subDays(weekStart, 7))}>
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <div className="min-w-[190px] text-center text-sm font-medium">
+          <div className="min-w-0 flex-1 text-center text-xs font-medium sm:min-w-[190px] sm:flex-none sm:text-sm">
             {format(weekStart, 'd MMM', { locale: idLocale })} –{' '}
             {format(weekEnd, 'd MMM yyyy', { locale: idLocale })}
           </div>
@@ -272,7 +272,7 @@ export default function CoachDashboard() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <Card className="xl:col-span-2">
+        <Card className="min-w-0 xl:col-span-2">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               <Users className="h-4 w-4" /> Ringkasan Atlet
@@ -286,7 +286,7 @@ export default function CoachDashboard() {
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <Table>
+                <Table className="min-w-[620px]">
                   <TableHeader>
                     <TableRow>
                       <TableHead>Atlet</TableHead>
@@ -337,7 +337,7 @@ export default function CoachDashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="min-w-0">
           <CardHeader>
             <CardTitle className="text-base">Peta Otot Mingguan</CardTitle>
             <CardDescription>
@@ -364,7 +364,7 @@ export default function CoachDashboard() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        <Card>
+        <Card className="min-w-0">
           <CardHeader>
             <CardTitle className="text-base">Grafik Mingguan</CardTitle>
             <CardDescription>TSS harian (batang) dan jumlah set VBT (garis) — mengikuti minggu & atlet terpilih.</CardDescription>
@@ -384,7 +384,7 @@ export default function CoachDashboard() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="min-w-0">
           <CardHeader>
             <CardTitle className="text-base">Sesi Minggu Ini</CardTitle>
             <CardDescription>Klik sesi untuk melihat detail.</CardDescription>
@@ -393,7 +393,7 @@ export default function CoachDashboard() {
             {athleteSessions.length === 0 ? (
               <p className="py-6 text-center text-sm text-muted-foreground">Tidak ada sesi pada minggu ini.</p>
             ) : (
-              <Table>
+              <Table className="min-w-[560px]">
                 <TableHeader>
                   <TableRow><TableHead>Tanggal</TableHead><TableHead>Jenis</TableHead><TableHead>Durasi</TableHead><TableHead>RPE</TableHead><TableHead>TSS</TableHead></TableRow>
                 </TableHeader>
@@ -414,7 +414,7 @@ export default function CoachDashboard() {
         </Card>
       </div>
 
-      <Card>
+      <Card className="min-w-0">
         <CardHeader>
           <CardTitle className="text-base">Set VBT Minggu Ini</CardTitle>
           <CardDescription>
@@ -428,7 +428,7 @@ export default function CoachDashboard() {
             </p>
           ) : (
             <div className="overflow-x-auto">
-              <Table>
+              <Table className="min-w-[650px]">
                 <TableHeader>
                   <TableRow>
                     <TableHead>Tanggal</TableHead>
@@ -541,11 +541,11 @@ export default function CoachDashboard() {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-background">
+      <div className="min-h-svh min-w-0 flex w-full overflow-x-clip bg-background">
         <AppSidebar />
-        <div className="flex-1 flex flex-col">
+        <div className="flex min-w-0 flex-1 flex-col">
           <Header />
-          <main className="flex-1">
+          <main className="min-w-0 flex-1">
             {hasPremium ? (
               content
             ) : (
@@ -565,9 +565,9 @@ export default function CoachDashboard() {
 
 function Summary({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border bg-muted/30 p-3">
+    <div className="min-w-0 rounded-lg border bg-muted/30 p-3">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="text-2xl font-bold">{value}</p>
+      <p className="break-words text-2xl font-bold">{value}</p>
     </div>
   );
 }

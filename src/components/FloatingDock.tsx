@@ -1,5 +1,6 @@
 import { Save, FolderOpen, Printer } from 'lucide-react';
 import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
 
 interface FloatingDockProps {
   onSave?: () => void;
@@ -28,28 +29,37 @@ export function FloatingDock({ onSave, onLoad }: FloatingDockProps) {
   };
 
   return (
-    <div className="fixed right-5 bottom-5 flex flex-col gap-3 z-50 print:hidden">
-      <button
+    <div className="fixed bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] left-1/2 z-50 flex -translate-x-1/2 flex-row gap-2 rounded-xl border bg-background/95 p-2 shadow-lg backdrop-blur print:hidden sm:bottom-5 sm:left-auto sm:right-5 sm:translate-x-0 sm:flex-col sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none">
+      <Button
         onClick={handleSave}
-        className="w-12 h-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-dock hover:bg-accent hover:scale-110 transition-all"
+        variant="default"
+        size="icon"
+        className="h-11 w-11 shadow-dock sm:h-12 sm:w-12 sm:rounded-xl"
         title="Simpan ke Cloud"
+        aria-label="Simpan ke Cloud"
       >
         <Save className="w-5 h-5" />
-      </button>
-      <button
+      </Button>
+      <Button
         onClick={handleLoad}
-        className="w-12 h-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-dock hover:bg-accent hover:scale-110 transition-all"
+        variant="default"
+        size="icon"
+        className="h-11 w-11 shadow-dock sm:h-12 sm:w-12 sm:rounded-xl"
         title="Muat dari Cloud"
+        aria-label="Muat dari Cloud"
       >
         <FolderOpen className="w-5 h-5" />
-      </button>
-      <button
+      </Button>
+      <Button
         onClick={handlePrint}
-        className="w-12 h-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-dock hover:bg-accent hover:scale-110 transition-all"
+        variant="default"
+        size="icon"
+        className="h-11 w-11 shadow-dock sm:h-12 sm:w-12 sm:rounded-xl"
         title="Print / PDF"
+        aria-label="Print / PDF"
       >
         <Printer className="w-5 h-5" />
-      </button>
+      </Button>
     </div>
   );
 }

@@ -62,7 +62,7 @@ export default function LvProfile() {
   }, [points, profile]);
 
   const content = (
-    <div className="p-4 md:p-6 space-y-6">
+    <div className="min-w-0 space-y-5 p-3 sm:p-4 md:space-y-6 md:p-6">
       <div className="flex items-start gap-3">
         <div className="p-2 rounded-lg bg-primary/10"><LineIcon className="w-6 h-6 text-primary" /></div>
         <div>
@@ -132,8 +132,8 @@ export default function LvProfile() {
               R² rendah — tambahkan set dengan rentang beban lebih lebar agar profil lebih akurat.
             </Badge>
           )}
-          <div className="grid lg:grid-cols-3 gap-6">
-            <Card className="lg:col-span-2">
+          <div className="grid min-w-0 gap-6 lg:grid-cols-3">
+            <Card className="min-w-0 lg:col-span-2">
               <CardHeader>
                 <CardTitle>Grafik Load–Velocity</CardTitle>
                 <CardDescription>{profile.n} set · titik = MPV terbaik per set, garis = regresi</CardDescription>
@@ -151,10 +151,10 @@ export default function LvProfile() {
                 </ResponsiveContainer>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="min-w-0">
               <CardHeader><CardTitle>Beban per Zona</CardTitle><CardDescription>Dari profil individual</CardDescription></CardHeader>
               <CardContent>
-                <Table>
+                <Table className="min-w-[340px]">
                   <TableHeader><TableRow><TableHead>Zona</TableHead><TableHead>MPV</TableHead><TableHead>Beban</TableHead></TableRow></TableHeader>
                   <TableBody>
                     {ZONES.map((z) => {

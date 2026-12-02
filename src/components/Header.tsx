@@ -5,7 +5,7 @@ import logo from '@/assets/hirocross-logo-new.png';
 import { toast } from 'sonner';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { ShieldCheck } from 'lucide-react';
+import { LogOut, ShieldCheck } from 'lucide-react';
 
 export function Header() {
   const { signOut } = useAuth();
@@ -21,33 +21,58 @@ export function Header() {
   };
 
   return (
-    <header className="bg-primary text-primary-foreground px-4 py-3 flex items-center justify-between sticky top-0 z-50">
-      <div className="flex items-center gap-3">
-        <SidebarTrigger className="text-primary-foreground hover:bg-primary-foreground/10" />
-        <img src={logo} alt="HiroCross Logo" className="w-8 h-8 rounded-lg object-contain" />
-        <h1 className="text-lg font-extrabold tracking-wider uppercase text-primary-foreground">
+    <header className="sticky top-0 z-50 flex min-w-0 items-center justify-between gap-2 bg-primary px-2 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)] text-primary-foreground sm:px-4 sm:py-3">
+      <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+        <SidebarTrigger className="h-11 w-11 shrink-0 p-0 text-primary-foreground hover:bg-primary-foreground/10" />
+        <img src={logo} alt="HiroCross Logo" className="h-8 w-8 shrink-0 rounded-lg object-contain" />
+        <h1 className="truncate text-base font-extrabold uppercase sm:text-lg">
           Hiro Cross
         </h1>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         {isAdmin && (
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => navigate('/admin')}
-            className="text-xs font-bold"
-          >
-            <ShieldCheck className="w-4 h-4 mr-1" />
-            Admin
-          </Button>
+          <>
+            <Button
+              variant="secondary"
+              size="icon"
+              onClick={() => navigate('/admin')}
+              className="h-11 w-11 md:hidden"
+              aria-label="Admin"
+              title="Admin"
+            >
+              <ShieldCheck />
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => navigate('/admin')}
+              className="hidden text-xs font-bold md:inline-flex"
+            >
+              <ShieldCheck className="mr-1 h-4 w-4" />
+              Admin
+            </Button>
+          </>
         )}
-        <button 
+        <Button
           onClick={handleLogout}
-          className="bg-destructive text-destructive-foreground px-3 py-2 rounded-lg text-xs font-bold hover:opacity-90 transition-opacity"
+          variant="destructive"
+          size="icon"
+          className="h-11 w-11 sm:hidden"
+          aria-label="Keluar"
+          title="Keluar"
         >
-          LOGOUT
-        </button>
+          <LogOut />
+        </Button>
+        <Button
+          onClick={handleLogout}
+          variant="destructive"
+          size="sm"
+          className="hidden font-bold sm:inline-flex"
+        >
+          <LogOut className="mr-1 h-4 w-4" />
+          Keluar
+        </Button>
       </div>
     </header>
   );

@@ -37,13 +37,13 @@ const Index = () => {
       </Helmet>
 
       <SidebarProvider defaultOpen={false}>
-        <div className="min-h-screen flex w-full bg-background">
+        <div className="min-h-svh min-w-0 flex w-full overflow-x-clip bg-background">
           <AppSidebar />
           
-          <div className="flex-1 flex flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             <Header />
             
-            <main className="flex-1 p-4 overflow-auto">
+            <main className="min-w-0 flex-1 overflow-x-clip overflow-y-auto p-3 pb-24 sm:p-4 sm:pb-24 md:p-6 md:pb-6">
               {activeTab === 'setup' && <SetupSection />}
               {activeTab === 'annual' && (
                 <PremiumFeatureGate featureName="Annual Plan">

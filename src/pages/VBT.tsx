@@ -87,7 +87,7 @@ export default function VBT() {
   }
 
   const content = (
-    <div className="p-4 md:p-6 space-y-6">
+    <div className="min-w-0 space-y-5 p-3 sm:p-4 md:space-y-6 md:p-6">
       <div className="flex items-start gap-3">
         <div className="p-2 rounded-lg bg-primary/10">
           <Gauge className="w-6 h-6 text-primary" />
@@ -103,7 +103,7 @@ export default function VBT() {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2">
           <Tabs value={sourceMode} onValueChange={(v) => setSourceMode(v as 'camera' | 'sensor')}>
-            <TabsList className="mb-4">
+            <TabsList className="mb-4 grid w-full grid-cols-2">
               <TabsTrigger value="camera">Kamera / Video</TabsTrigger>
               <TabsTrigger value="sensor">Sensor HP</TabsTrigger>
             </TabsList>
@@ -151,7 +151,7 @@ export default function VBT() {
               </p>
             ) : (
               <div className="max-h-[420px] overflow-y-auto">
-                <Table>
+                <Table className="min-w-[560px]">
                   <TableHeader>
                     <TableRow>
                       <TableHead className="w-10">#</TableHead>
@@ -270,7 +270,7 @@ export default function VBT() {
             </p>
           ) : (
             <div className="overflow-x-auto">
-              <Table>
+              <Table className="min-w-[680px]">
                 <TableHeader>
                   <TableRow>
                     <TableHead>Tanggal</TableHead>

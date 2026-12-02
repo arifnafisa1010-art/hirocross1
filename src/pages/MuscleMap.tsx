@@ -229,7 +229,7 @@ export default function MuscleMap() {
   );
 
   const content = (
-    <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-6">
+    <div className="mx-auto min-w-0 max-w-7xl space-y-5 p-3 sm:p-4 md:space-y-6 md:p-6">
       <div className="flex items-center gap-3">
         <Button variant="ghost" size="sm" onClick={() => navigate('/app')}>
           <ArrowLeft className="w-4 h-4 mr-1" /> Kembali
@@ -246,7 +246,7 @@ export default function MuscleMap() {
       </div>
 
       <Tabs defaultValue="simulasi">
-        <TabsList>
+        <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="simulasi">Simulasi Latihan</TabsTrigger>
           <TabsTrigger value="riwayat">Riwayat & Statistik</TabsTrigger>
         </TabsList>
