@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Gauge, Save, Trash2 } from 'lucide-react';
+import { Activity, Gauge, Save, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { Header } from '@/components/Header';
@@ -88,24 +88,44 @@ export default function VBT() {
 
   const content = (
     <div className="min-w-0 space-y-5 p-3 sm:p-4 md:space-y-6 md:p-6">
-      <div className="flex items-start gap-3">
-        <div className="p-2 rounded-lg bg-primary/10">
-          <Gauge className="w-6 h-6 text-primary" />
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="grid size-12 shrink-0 place-items-center rounded-lg border bg-card shadow-sm">
+            <Gauge className="h-6 w-6 text-primary" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase text-primary">HiroCross · Performance Lab</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-2xl font-bold">VBT Studio</h1>
+              <Badge variant="outline" className="gap-1.5">
+                <span className="size-1.5 rounded-full bg-primary" />
+                Siap merekam
+              </Badge>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Pantau kualitas setiap repetisi, lalu simpan hasil latihan.
+            </p>
+          </div>
         </div>
-        <div>
-          <h1 className="text-2xl font-bold">VBT Kamera</h1>
-          <p className="text-sm text-muted-foreground">
-            Ukur MPV, peak velocity, dan velocity loss langsung dari kamera HP.
-          </p>
+        <div className="hidden items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm sm:flex">
+          <Activity className="h-4 w-4 text-primary" />
+          <span className="text-muted-foreground">Mode pengukuran</span>
+          <span className="font-medium">Kamera atau sensor HP</span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <div className="xl:col-span-2">
+      <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.8fr)_minmax(330px,0.9fr)] xl:gap-5">
+        <div className="min-w-0">
           <Tabs value={sourceMode} onValueChange={(v) => setSourceMode(v as 'camera' | 'sensor')}>
-            <TabsList className="mb-4 grid w-full grid-cols-2">
-              <TabsTrigger value="camera">Kamera / Video</TabsTrigger>
-              <TabsTrigger value="sensor">Sensor HP</TabsTrigger>
+            <TabsList className="mb-4 grid h-auto w-full grid-cols-2 p-1">
+              <TabsTrigger value="camera" className="min-h-11 gap-2 py-2">
+                <Gauge className="h-4 w-4" />
+                <span>Kamera & video</span>
+              </TabsTrigger>
+              <TabsTrigger value="sensor" className="min-h-11 gap-2 py-2">
+                <Activity className="h-4 w-4" />
+                <span>Sensor HP</span>
+              </TabsTrigger>
             </TabsList>
             <TabsContent value="camera">
               <VBTCamera onRepsChange={setReps} />
@@ -117,11 +137,11 @@ export default function VBT() {
         </div>
 
 
-        <Card className="xl:col-span-1">
+        <Card className="min-w-0 overflow-hidden">
           <CardHeader className="flex flex-row items-start justify-between gap-2">
             <div>
-              <CardTitle className="text-base">Riwayat Rep (Set Berjalan)</CardTitle>
-              <CardDescription>Detail tiap repetisi konsentrik.</CardDescription>
+              <CardTitle className="text-base">Analisis set</CardTitle>
+              <CardDescription>Hasil tiap repetisi pada set berjalan.</CardDescription>
             </div>
             {reps.length > 0 && (
               <Button variant="ghost" size="sm" onClick={() => setReps([])}>
@@ -131,23 +151,23 @@ export default function VBT() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-md border p-2">
+              <div className="rounded-md border bg-muted/20 p-2">
                 <p className="text-[11px] text-muted-foreground">Rep</p>
-                <p className="text-lg font-bold">{reps.length}</p>
+                <p className="text-lg font-bold tabular-nums">{reps.length}</p>
               </div>
-              <div className="rounded-md border p-2">
+              <div className="rounded-md border bg-muted/20 p-2">
                 <p className="text-[11px] text-muted-foreground">Best MPV</p>
-                <p className="text-lg font-bold">{bestMpv.toFixed(2)}</p>
+                <p className="text-lg font-bold tabular-nums">{bestMpv.toFixed(2)}</p>
               </div>
-              <div className="rounded-md border p-2">
+              <div className="rounded-md border bg-muted/20 p-2">
                 <p className="text-[11px] text-muted-foreground">Vel. Loss</p>
-                <p className="text-lg font-bold">{lastLoss.toFixed(0)}%</p>
+                <p className="text-lg font-bold tabular-nums">{lastLoss.toFixed(0)}%</p>
               </div>
             </div>
 
             {reps.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-8">
-                Belum ada repetisi terdeteksi. Mulai kamera dan kunci marker untuk merekam.
+              <p className="py-8 text-center text-sm text-muted-foreground">
+                Belum ada repetisi. Hasil pengukuran akan tampil di sini.
               </p>
             ) : (
               <div className="max-h-[420px] overflow-y-auto">
@@ -192,8 +212,11 @@ export default function VBT() {
             )}
 
             {/* Simpan set */}
-            <div className="space-y-3 rounded-lg border p-3">
-              <p className="text-sm font-semibold">Simpan Set</p>
+            <div className="space-y-3 border-t pt-4">
+              <div>
+                <p className="text-sm font-semibold">Simpan hasil set</p>
+                <p className="text-xs text-muted-foreground">Pilih atlet dan isi beban sebelum menyimpan.</p>
+              </div>
               <div className="space-y-1">
                 <Label className="text-xs">Atlet</Label>
                 <Select value={athleteId} onValueChange={setAthleteId}>
@@ -236,16 +259,14 @@ export default function VBT() {
                 </div>
               </div>
               <Button
-                className="w-full gap-2"
+                className="min-h-11 w-full gap-2"
                 onClick={handleSave}
                 disabled={saving || reps.length === 0}
               >
                 <Save className="h-4 w-4" />
                 {saving ? 'Menyimpan...' : 'Simpan Set ke Database'}
               </Button>
-              <p className="text-[11px] text-muted-foreground">
-                Set yang disimpan otomatis ikut menghitung otot terkena di Peta Otot.
-              </p>
+              <p className="text-[11px] text-muted-foreground">Hasil VBT tersimpan ke riwayat latihan atlet.</p>
             </div>
           </CardContent>
         </Card>
@@ -254,7 +275,7 @@ export default function VBT() {
       {/* Riwayat set tersimpan */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Riwayat Set Tersimpan</CardTitle>
+          <CardTitle className="text-base">Riwayat set</CardTitle>
           <CardDescription>
             {athleteId === 'none'
               ? 'Semua set VBT milik Anda.'
@@ -269,7 +290,36 @@ export default function VBT() {
               Belum ada set VBT tersimpan.
             </p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="space-y-2 sm:hidden">
+              {sets.map((s) => (
+                <div key={s.id} className="rounded-md border p-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{s.exercise_name}</p>
+                      <p className="text-xs text-muted-foreground">{s.session_date}</p>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="-mr-2 -mt-2 shrink-0"
+                      aria-label={`Hapus set ${s.exercise_name}`}
+                      onClick={() => deleteSet(s.id)}
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </div>
+                  <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                    <div><p className="text-muted-foreground">Beban</p><p className="font-medium">{s.load_kg ? `${s.load_kg} kg` : '—'}</p></div>
+                    <div><p className="text-muted-foreground">Rep</p><p className="font-medium tabular-nums">{s.reps.length}</p></div>
+                    <div><p className="text-muted-foreground">Best MPV</p><p className="font-medium tabular-nums">{s.best_mpv?.toFixed(2) ?? '—'} m/s</p></div>
+                  </div>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Rata-rata {s.avg_mpv?.toFixed(2) ?? '—'} m/s <span aria-hidden="true">·</span> VL {s.velocity_loss?.toFixed(0) ?? '—'}%
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto sm:block">
               <Table className="min-w-[680px]">
                 <TableHeader>
                   <TableRow>

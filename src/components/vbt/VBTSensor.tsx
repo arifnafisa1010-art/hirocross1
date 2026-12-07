@@ -278,15 +278,21 @@ export function VBTSensor({ onRepsChange, cutoff: cutoffOverride, active = true 
   };
 
   return (
-    <Card>
+    <Card className="min-w-0 overflow-hidden">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Activity className="h-4 w-4 text-primary" /> Sensor Gerak HP (IMU)
-        </CardTitle>
-        <CardDescription>
-          Ukur kecepatan angkat langsung dari accelerometer HP — tanpa kamera. Ikat HP di barbel,
-          dumbbell, atau sabuk, lalu tekan mulai.
-        </CardDescription>
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <CardTitle className="flex items-center gap-2 text-base">
+              <Activity className="h-4 w-4 text-primary" /> Sensor gerak HP
+            </CardTitle>
+            <CardDescription className="mt-1">
+              Ukur kecepatan dari accelerometer. Pasang HP dengan aman pada barbel atau sabuk.
+            </CardDescription>
+          </div>
+          <Badge variant={running ? 'default' : 'outline'} className="shrink-0">
+            {running ? 'Sensor aktif' : supported ? 'Siap' : 'Tidak tersedia'}
+          </Badge>
+        </div>
       </CardHeader>
       <CardContent className="space-y-4">
         {!supported && (
@@ -302,23 +308,23 @@ export function VBTSensor({ onRepsChange, cutoff: cutoffOverride, active = true 
           </p>
         )}
 
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           {!running ? (
-            <Button onClick={start} disabled={!supported || !active} className="gap-2">
+            <Button onClick={start} disabled={!supported || !active} className="min-h-11 w-full gap-2 sm:w-auto">
               <Play className="h-4 w-4" /> Mulai Sensor
             </Button>
           ) : (
-            <Button variant="destructive" onClick={stop} className="gap-2">
+            <Button variant="destructive" onClick={stop} className="min-h-11 w-full gap-2 sm:w-auto">
               <Square className="h-4 w-4" /> Stop Sensor
             </Button>
           )}
-          <Button variant="outline" onClick={reset} className="gap-2">
+          <Button variant="outline" onClick={reset} className="min-h-11 w-full gap-2 sm:w-auto">
             <RotateCcw className="h-4 w-4" /> Reset Set
           </Button>
           {running && <Badge variant="secondary">Merekam · {reps.length} rep</Badge>}
         </div>
 
-        <div className="rounded-lg border bg-muted/30 p-3 space-y-3">
+        <div className="space-y-3 rounded-md border bg-muted/20 p-3">
           <VelocityGauge
             value={gauge.value}
             max={gauge.max}
@@ -404,7 +410,7 @@ export function VBTSensor({ onRepsChange, cutoff: cutoffOverride, active = true 
         </div>
 
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
           <Metric label="Kecepatan live" value={`${liveV.toFixed(2)} m/s`} />
           <Metric label="Akselerasi" value={`${liveA.toFixed(2)} m/s²`} />
           <Metric label="MPV terakhir" value={lastRep ? `${lastRep.mpv.toFixed(2)} m/s` : '—'} />
@@ -490,9 +496,9 @@ export function VBTSensor({ onRepsChange, cutoff: cutoffOverride, active = true 
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border bg-muted/40 p-3">
-      <p className="text-[11px] text-muted-foreground">{label}</p>
-      <p className="text-lg font-semibold">{value}</p>
+    <div className="min-w-0 rounded-md border bg-muted/20 p-3">
+      <p className="text-[11px] leading-4 text-muted-foreground">{label}</p>
+      <p className="break-words text-lg font-semibold tabular-nums">{value}</p>
     </div>
   );
 }

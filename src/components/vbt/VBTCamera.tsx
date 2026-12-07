@@ -9,6 +9,7 @@ import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { VelocityGauge } from '@/components/vbt/VelocityGauge';
 import {
   detectRep,
   median,
@@ -504,18 +505,24 @@ export function VBTCamera({ onRepsChange }: Props) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <Card className="overflow-hidden">
+      <Card className="min-w-0 overflow-hidden">
         <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Camera className="h-4 w-4 text-primary" /> Kamera VBT
-          </CardTitle>
-          <CardDescription>
-            Gunakan kamera langsung atau unggah video lama. Ketuk marker warna terang / plate di
-            ujung barbel untuk mengunci pelacakan sekaligus kalibrasi skala otomatis.
-          </CardDescription>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Camera className="h-4 w-4 text-primary" /> Kamera & video
+              </CardTitle>
+              <CardDescription className="mt-1">
+                Tandai piringan atau marker, lalu ukur kecepatan bar pada setiap repetisi.
+              </CardDescription>
+            </div>
+            <Badge variant={active ? 'default' : 'outline'} className="shrink-0">
+              {active ? (mode === 'video' ? 'Video aktif' : 'Kamera aktif') : 'Siap'}
+            </Badge>
+          </div>
         </CardHeader>
         <CardContent className="space-y-3">
-          <div className="relative overflow-hidden rounded-lg border bg-black">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-md border bg-background">
             <video
               ref={videoRef}
               playsInline
@@ -541,19 +548,21 @@ export function VBTCamera({ onRepsChange }: Props) {
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
-              className={cn('w-full touch-none', calibMode ? 'cursor-cell' : 'cursor-crosshair')}
+              aria-label="Tampilan kamera untuk menandai plate atau marker"
+              className={cn('absolute inset-0 h-full w-full touch-none', calibMode ? 'cursor-cell' : 'cursor-crosshair')}
 
             />
             <canvas
               ref={overlayRef}
               width={CANVAS_W}
               height={CANVAS_H}
+              aria-hidden="true"
               className="pointer-events-none absolute inset-0 h-full w-full"
             />
             {!active && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/70 text-center text-sm text-muted-foreground">
                 <Crosshair className="h-8 w-8 text-primary" />
-                <p className="px-6">Kamera belum aktif — mulai kamera atau unggah video lama</p>
+                <p className="px-6">Mulai kamera atau unggah rekaman latihan</p>
               </div>
             )}
             {active && calibMode && (
@@ -606,13 +615,13 @@ export function VBTCamera({ onRepsChange }: Props) {
             </p>
           )}
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             {!active ? (
-              <Button onClick={start} className="gap-2">
+              <Button onClick={start} className="min-h-11 w-full gap-2 sm:w-auto">
                 <Camera className="h-4 w-4" /> Mulai Kamera
               </Button>
             ) : (
-              <Button variant="destructive" onClick={stop} className="gap-2">
+              <Button variant="destructive" onClick={stop} className="min-h-11 w-full gap-2 sm:w-auto">
                 <CameraOff className="h-4 w-4" /> {mode === 'video' ? 'Stop Video' : 'Stop Kamera'}
               </Button>
             )}
@@ -627,10 +636,10 @@ export function VBTCamera({ onRepsChange }: Props) {
                 e.target.value = '';
               }}
             />
-            <Button variant="outline" onClick={() => fileInputRef.current?.click()} className="gap-2">
+            <Button variant="outline" onClick={() => fileInputRef.current?.click()} className="min-h-11 w-full gap-2 sm:w-auto">
               <Upload className="h-4 w-4" /> Unggah Video
             </Button>
-            <Button variant="outline" onClick={reset} className="gap-2">
+            <Button variant="outline" onClick={reset} className="min-h-11 w-full gap-2 sm:w-auto">
               <RotateCcw className="h-4 w-4" /> Reset Set
             </Button>
             {videoName && (
@@ -664,11 +673,22 @@ export function VBTCamera({ onRepsChange }: Props) {
 
       <div className="space-y-4">
         {/* Live metrics */}
-        <Card>
+        <Card className="min-w-0">
           <CardHeader className="pb-2">
-            <CardTitle className="text-base">Metrik Live</CardTitle>
+            <CardTitle className="text-base">Feedback per repetisi</CardTitle>
+            <CardDescription className="text-xs">Pantau kecepatan, rentang gerak, dan penurunan performa.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
+            <div className="rounded-md border bg-muted/20 px-2 pt-2">
+              <VelocityGauge
+                value={live.found ? Math.abs(live.v) : lastRep?.mpv ?? 0}
+                max={2}
+                unit="m/s"
+                showZones
+                label={live.found ? 'Kecepatan bar saat ini' : 'MPV repetisi terakhir'}
+                sublabel={live.found ? 'Pelacakan marker aktif' : lastRep ? `Repetisi #${lastRep.index}` : 'Belum ada data'}
+              />
+            </div>
             <div className="grid grid-cols-2 gap-3">
               <Metric label="MPV terakhir" value={lastRep ? `${lastRep.mpv.toFixed(2)} m/s` : '—'} />
               <Metric label="Peak Velocity" value={lastRep ? `${lastRep.peak.toFixed(2)} m/s` : '—'} />
@@ -695,9 +715,12 @@ export function VBTCamera({ onRepsChange }: Props) {
                 <p className="text-xs text-muted-foreground">{zone.hint}</p>
               </div>
             )}
-            <p className="text-xs text-muted-foreground">
-              Status pelacakan: {live.found ? `terdeteksi · v ${live.v.toFixed(2)} m/s` : 'marker tidak terdeteksi'}
-            </p>
+            <div className="flex items-center justify-between gap-2 border-t pt-3 text-xs">
+              <span className="text-muted-foreground">Pelacakan</span>
+              <Badge variant={live.found ? 'secondary' : 'outline'}>
+                {live.found ? `Marker · ${Math.abs(live.v).toFixed(2)} m/s` : 'Menunggu marker'}
+              </Badge>
+            </div>
           </CardContent>
         </Card>
 
